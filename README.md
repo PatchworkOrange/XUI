@@ -1,16 +1,9 @@
 # XUI controls for WinForms
+Free Open Source Winform Controls made with .Net Core (10)
 
-Open **XUI.slnx** in Visual Studio 2026 with the .NET desktop development workload and the .NET 10 SDK. Restore NuGet packages and build. Set **XUI.Showcase** as the startup project to explore the controls. Use the XUI project reference alone in your application.
+Trying to do away with expsensive control librarys. added a bunch of controls I made over the years
+with a little "(AI) cleaup / documentation". which fixed a few problems and made a few :/ 
 
-## Try the designer
-
-1. Open XUI.Showcase/ShowcaseForm.cs in the Windows Forms Designer.
-2. Select SampleButton in the preview panel and open its Smart Tag arrow. Try Corner shape, Corner radius, Border width and Animation (ms). Choose Rounded or a Cut shape to see the corner size take effect.
-3. Use the Properties window to reset CornerShape. The result should be Rectangle. Save and reopen the form to check that edits persist. The running showcase deliberately initializes its own theme and sample settings on load.
-4. Try a component with automatic Smart Tags such as XSeparator. A list can contain property names, explicit labels such as "LineThickness|Line width", or both. Unknown properties are skipped. The editor, converter and reset behavior come from the original property descriptor.
-5. For collection actions, try adding a tab to XTabControl and undoing the edit. XForm, tool strips and menu strips retain their existing designer support.
-
-The default configuration uses Microsoft.WinForms.Designer.SDK 1.6.0 for the Visual Studio designer server. The package is private to XUI. The older in-process WinForms design surface can be built separately with -p:XuiUseDesignerSdk=false. Leave the default enabled for Visual Studio. Design classes rely on the host-provided assemblies. If your application scans XUI with Assembly.GetTypes outside Visual Studio, account for missing designer dependencies or use the in-process configuration.
 
 ## Customize a control
 
