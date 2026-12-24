@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IncludeWinFormsDesignReferences>true</IncludeWinFormsDesignReferences>
+    <XuiUseDesignerSdk Condition="'$(XuiUseDesignerSdk)' == ''">true</XuiUseDesignerSdk>
+    <DefineConstants Condition="'$(XuiUseDesignerSdk)' == 'true'">$(DefineConstants);XUI_VS_DESIGNER</DefineConstants>
+    <Title>XUI .Net Controls</Title>
+    <Version>0.1.0</Version>
+    <Authors>Dewayne Gunter</Authors>
+    <Description>Another .Net Control Suite (OpenSource and FREE)</Description>
+    <Copyright>Deqayne Gunter</Copyright>
+    <PackageIcon>Patchwork-Orange-32.png</PackageIcon>
+    <PackageReadmeFile></PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="E:\ICONS n PNG\Patchwork-Orange-32.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="3.4.0-preview.2" />
+    <PackageReference Include="Microsoft.WinForms.Designer.SDK" Version="1.6.0" PrivateAssets="all" Condition="'$(XuiUseDesignerSdk)' == 'true'" />
+  </ItemGroup>
+</Project>
