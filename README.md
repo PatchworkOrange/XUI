@@ -72,30 +72,6 @@ var save = new XButton
 };
 ~~~
 
+## Or ya know just put a control on a Winform n stuff
+
 Use XStyleManager on a form to select a theme and override its accent without code. The library starts in Visual Studio 2026 Dark. The showcase starts in Blue Steel. Change the theme on the UI thread. Set AnimationDuration to 0 on an XControl to snap its tracked transitions to their targets. Controls with their own activity indicators or media clocks may still animate.
-
-## What changed
-
-- The controls-only solution keeps the XUI namespaces, supporting models and editors. It omits the unrelated utility folders and two application references that were absent from the upload. It has no dependency on those applications. The NAudio package remains at the supplied 3.4.0-preview.2 version.
-- ThemeManager.DefaultShape is a shared constant. XControl, XPanel, XComboBox and shape-aware renderers default to Rectangle. XForm uses the Square window preference. Existing explicitly assigned shapes still take precedence. Glyphs, switch thumbs and other intentionally circular elements keep their geometry.
-- On forms saved with the former rounded default, the designer may have omitted the shape assignment. To keep those corners, explicitly set CornerShape to Rounded and choose the desired radius. The shared border painter now honors positive border widths, rounded to whole device pixels.
-- Blue Steel has its own theme name and a charcoal window and title bar. Stranger Things now resolves through XThemeKind. Theme registration matches names without regard to case.
-- The seven internal animation loops use a single on-demand frame queue per UI thread. It combines invalidations, skips hidden or disposed controls and stops when idle. FramePacer.EndFrame remains available to existing callers. Rectangular paths use direct fills and strokes in the shared painter.
-- XProcessList and XConnectionList defer background refresh until visible at runtime. AutoRefresh can be turned off. XFileExplorer defers its initial drive scan. Audio and video source setters check for a design host.
-- The code editor retains its undo groups and saved-position boundary. Spreadsheet statistics compute the mean once per range. PDF viewer input handlers observe asynchronous failures and report them through the viewer status.
-- Native calls in the retained source use LibraryImport, including explicit Unicode entry points, Win32 BOOLs and COM pointer ownership. The existing ComImport interfaces remain. MF stream selectors and the end-of-stream flag were corrected. Player buffers are unlocked in finally blocks and the last buffered audio drains before completion.
-- Rebuild consuming applications because the designer base types and some interop signatures changed. IMFAttributes.SetGUID now takes the value by readonly reference. GetAllocatedString has the native length output and a two-argument extension for existing C# call sites. For low-level use, import XUI.Controls.MediaFoundation. The MF constants are inlined into compiled callers.
-
-## Verification
-
-Run Verify-Windows.ps1 on an interactive Windows desktop. It builds the solution, runs 20 descriptor checks and starts the showcase briefly to test shape reset, rendering, theme changes, button events and settings. The smoke test has no media, file-management or process-control actions. A failed showcase check writes XUI.Showcase.error.log in the system temporary directory.
-
-~~~powershell
-dotnet build XUI.slnx -c Release -m:1
-dotnet run --project Checks/SmartTags.csproj -c Release
-dotnet run --project XUI.Showcase/XUI.Showcase.csproj -c Release --no-build -- --smoke
-~~~
-
-Checks/SmartTags.csproj links the two automatic property-list files to exercise them with the framework designer types. It is independent of the designer server. An actual Visual Studio designer session is still needed to check the arrow, pop-up editors, undo integration and persistence on your machine.
-
-See **Controls.md** for the component index and **Verification.md** for the build and test results.
