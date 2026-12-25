@@ -73,5 +73,3 @@ var save = new XButton
 ~~~
 
 ## Or ya know just put a control on a Winform n stuff
-
-Use XStyleManager on a form to select a theme and override its accent without code. The library starts in Visual Studio 2026 Dark. The showcase starts in Blue Steel. Change the theme on the UI thread. Set AnimationDuration to 0 on an XControl to snap its tracked transitions to their targets. Controls with their own activity indicators or media clocks may still animate.
