@@ -14,7 +14,7 @@ Next additions (and possibly more components) woul be extensive coverage of
 Trying to do away with expsensive control librarys. added a bunch of controls I made over the years
 with a little "(AI) cleaup / documentation". which fixed a few problems and made a few :/ 
 
-radom thrown on a form has 13 themes just a "rust" my fav theme - themed form with random placed controls
+radom thrown on a form has 13 themes \m/ "rust in peace" \m/ my fav theme - themed form with random placed controls
 <img width="2467" height="1531" alt="image" src="https://github.com/user-attachments/assets/726f4e90-dea0-4cf4-ba64-b586b9f2a788" />
 
 dark
@@ -23,6 +23,8 @@ dark
 80s (sister christian) lol
 <img width="2523" height="1480" alt="image" src="https://github.com/user-attachments/assets/aea226c6-e6c7-4335-832a-04dfa8c7eb10" />
 
+Like "Rust in Peace" I also have one in there called "Reign in Blood" lol I'm bad at naiming things
+trying to imagine and then possibly make "Purple Rain" 😆
 
 ## Custom Form
 
